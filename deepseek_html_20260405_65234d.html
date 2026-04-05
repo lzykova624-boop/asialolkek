@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Честные гайды и лайфхаки для путешествий по Азии от зумеров для зумеров. Свали в Азию за 500$!">
+  <title>Топ-Чанк — Азия для своих</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFF9F0;   /* Тёплый рис */
+      color: #1E1E2A;              /* Почти чёрный */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.5rem;   /* 40px mobile */
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;     /* 32px mobile */
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;   /* 24px mobile */
+      margin-bottom: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 3rem; }      /* 48px */
+      h2 { font-size: 2rem; }      /* 32px */
+      h3 { font-size: 1.5rem; }    /* 24px */
+    }
+
+    /* ---------- LAYOUT & UTILS ---------- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    /* скруглённые углы */
+    .card, button, .nav-links a, .mobile-menu-toggle, .country-card, .trend-card, .hack-card, .story-card {
+      border-radius: 20px;
+    }
+
+    button, .mobile-menu-toggle, .nav-links a {
+      border-radius: 40px;
+    }
+
+    /* отступы между секциями уже заданы padding, дополнительный margin не нужен */
+
+    /* ---------- HEADER & NAVIGATION ---------- */
+    header {
+      background-color: #FFF9F0;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      backdrop-filter: blur(8px);
+      background-color: rgba(255,249,240,0.9);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #FF7A2F;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1E1E2A;
+      font-weight: 600;
+      padding: 0.5rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #E63946;
+    }
+
+    /* мобильное меню */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1E1E2A;
+      padding: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    @media (max-width: 767px) {
+      .mobile-menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 70px);
+        background-color: #FFF9F0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 2rem;
+        padding-top: 3rem;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+        z-index: 99;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .nav-links a {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* ---------- КНОПКИ ---------- */
+    .btn-primary {
+      display: inline-block;
+      background-color: #FF7A2F;
+      color: #1E1E2A;
+      border: none;
+      padding: 12px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background-color: #E63946;
+      color: white;
+      box-shadow: 0 8px 20px rgba(230,57,70,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- КАРТОЧКИ (общие) ---------- */
+    .card, .country-card, .trend-card, .hack-card, .story-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover, .country-card:hover, .trend-card:hover, .hack-card:hover, .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.08);
+    }
+
+    /* сетки */
+    .trends-grid, .countries-grid, .hacks-grid, .stories-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .trends-grid, .hacks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .countries-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .trends-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .hacks-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .countries-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .stories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* карточки стран */
+    .country-card {
+      text-align: center;
+      background: #FFFFFF;
+    }
+    .country-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+    .country-vibe {
+      font-size: 0.85rem;
+      color: #E63946;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    /* отзывы/истории */
+    .story-card .author {
+      font-weight: 700;
+      margin-top: 1rem;
+      color: #FF7A2F;
+    }
+
+    /* Hero секция */
+    .hero {
+      background: linear-gradient(135deg, #FFB34710 0%, #FFF9F0 100%);
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+    .hero h1 {
+      background: linear-gradient(135deg, #FF7A2F, #E63946);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 1rem auto 2rem;
+    }
+
+    /* подписка */
+    .subscribe {
+      background-color: #FFB34720;
+      text-align: center;
+      border-radius: 40px;
+      margin: 2rem 1.5rem;
+      padding: 3rem 1.5rem;
+    }
+    .subscribe .btn-primary {
+      margin-top: 1rem;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #1E1E2A;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.85rem;
+    }
+
+    /* анимация появления */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <a href="#" class="logo">Топ-Чанк</a>
+    <button class="mobile-menu-toggle" aria-label="Меню">☰</button>
+    <ul class="nav-links">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#trends">Тренды</a></li>
+      <li><a href="#map">Карта</a></li>
+      <li><a href="#hacks">Лайфхаки</a></li>
+      <li><a href="#stories">Истории</a></li>
+      <li><a href="#subscribe">Подписка</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero секция -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Свали в Азию за 500$</h1>
+      <p>Честные гайды, лайфхаки и вайб для твоего путешествия</p>
+      <a href="#trends" class="btn-primary">Погнали</a>
+    </div>
+  </section>
+
+  <!-- Сейчас в тренде -->
+  <section id="trends">
+    <div class="container">
+      <h2>✨ Сейчас в тренде</h2>
+      <div class="trends-grid fade-up">
+        <div class="trend-card">
+          <h3>Бюджетный Таиланд 2026</h3>
+          <p>Как найти жильё от 300₽/ночь и не попасть на туристические цены. Полный разбор.</p>
+        </div>
+        <div class="trend-card">
+          <h3>Где снять виллу за 300₽</h3>
+          <p>Секретные площадки и лайфхаки для аренды жилья с бассейном дёшево.</p>
+        </div>
+        <div class="trend-card">
+          <h3>Маршрут по Японии для интроверта</h3>
+          <p>Тихие храмы, онсэн и уютные раменные вдали от толп туристов.</p>
+        </div>
+        <div class="trend-card">
+          <h3>Скрытые пляжи Вьетнама</h3>
+          <p>Места, о которых молчат блогеры. Идеально для уединённого отдыха.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Карта-навигатор -->
+  <section id="map">
+    <div class="container">
+      <h2>🗺️ Карта-навигатор</h2>
+      <div class="countries-grid fade-up">
+        <div class="country-card">
+          <div class="country-icon">🇹🇭</div>
+          <h3>Таиланд</h3>
+          <div class="country-vibe">для тусовщиков 🔥</div>
+        </div>
+        <div class="country-card">
+          <div class="country-icon">🇻🇳</div>
+          <h3>Вьетнам</h3>
+          <div class="country-vibe">для бюджетников 💸</div>
+        </div>
+        <div class="country-card">
+          <div class="country-icon">🇮🇩</div>
+          <h3>Индонезия</h3>
+          <div class="country-vibe">для серферов 🏄</div>
+        </div>
+        <div class="country-card">
+          <div class="country-icon">🇯🇵</div>
+          <h3>Япония</h3>
+          <div class="country-vibe">для раменщиков 🍜</div>
+        </div>
+        <div class="country-card">
+          <div class="country-icon">🇲🇾</div>
+          <h3>Малайзия</h3>
+          <div class="country-vibe">для искателей приключений 🌿</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лайфхаки поколения Z -->
+  <section id="hacks">
+    <div class="container">
+      <h2>🧠 Лайфхаки поколения Z</h2>
+      <div class="hacks-grid fade-up">
+        <div class="hack-card">
+          <h3>Как не попасть в рабский тур</h3>
+          <p>Чек-лист красных флагов при выборе тура и самостоятельной организации.</p>
+        </div>
+        <div class="hack-card">
+          <h3>Чек-лист перед вылетом</h3>
+          <p>Документы, страховка, приложения — ничего не забудь.</p>
+        </div>
+        <div class="hack-card">
+          <h3>Симка, карта, перевод — без головной боли</h3>
+          <p>Как оформить eSIM, открыть карту и переводить деньги с минимальными потерями.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Не туристический гид (истории + отзывы) -->
+  <section id="stories">
+    <div class="container">
+      <h2>📸 Не туристический гид</h2>
+      <div class="stories-grid fade-up">
+        <div class="story-card">
+          <p>«Поехал в Бангкок без плана. Оказался в хостеле с бассейном на крыше за 250₽. Всё потому, что нашёл местный телеграм-чат. Теперь знаю, что лучшие приключения — спонтанные!»</p>
+          <div class="author">— Артём, 20 лет, фрилансер</div>
+        </div>
+        <div class="story-card">
+          <p>«Пыталась сэкономить на трансфере, села в местный тук-тук. Водитель устроил экскурсию по своим “секретным” местам. В итоге переплатила, но это было эпично. Советую договариваться через приложение.»</p>
+          <div class="author">— Аня, 20 лет, Москва</div>
+        </div>
+        <div class="story-card">
+          <p>«Благодаря гайду съездила во Вьетнам за 450$! Реально рабочие советы. Экономила на жилье и еде, при этом ни в чём себе не отказывала.»</p>
+          <div class="author">— Аня, 20 лет, Москва</div>
+        </div>
+        <div class="story-card">
+          <p>«Карта с вайбами стран — топчик. Попал прямо в настроение. Индонезия для серферов — я купил билеты через неделю. Вернулся с кучей воспоминаний.»</p>
+          <div class="author">— Дима, 22 года, фрилансер</div>
+        </div>
+        <div class="story-card">
+          <p>«Истории других зумеров — моя любимая рубрика. Теперь не страшно ехать одной. Вдохновилась и уже планирую соло-трип в Малайзию.»</p>
+          <div class="author">— Лера, 19 лет, Новосибирск</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подписка на Telegram -->
+  <section id="subscribe">
+    <div class="container subscribe fade-up">
+      <h2>📬 Не пропусти новые маршруты</h2>
+      <p>Подпишись на Telegram-канал, и мы пришлём тебе свежие лайфхаки, скидки и секретные места. А прямо сейчас — забери полный гайд по Азии в PDF!</p>
+      <button class="btn-primary" id="pdfButton">Забрать гайд по Азии в PDF</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Топ-Чанк — путешествуй своим путём. Никаких турагентств, только реальный опыт.</p>
+  </div>
+</footer>
+
+<script>
+  // Гамбургер меню
+  const toggleBtn = document.querySelector('.mobile-menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // Закрыть меню при клике на ссылку
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  // Плавная прокрутка для всех якорей (доп. безопасность)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // IntersectionObserver для анимации появления
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+  fadeElements.forEach(el => observer.observe(el));
+
+  // Кнопка PDF (имитация скачивания)
+  const pdfBtn = document.getElementById('pdfButton');
+  if (pdfBtn) {
+    pdfBtn.addEventListener('click', () => {
+      alert('📘 Скачивание гайда: ссылка придёт в Telegram! А пока подпишись: t.me/topchank_asia');
+      // здесь можно добавить реальную ссылку на PDF или открытие модалки
+    });
+  }
+
+  // Мобильное меню: закрытие при ресайзе >767
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 767) {
+      navLinks.classList.remove('active');
+    }
+  });
+</script>
+</body>
+</html>
